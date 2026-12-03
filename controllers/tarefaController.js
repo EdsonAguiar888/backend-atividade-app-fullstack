@@ -158,7 +158,7 @@ async function atualizarTarefa(req, res, next) {
     }
 
     const tarefaAtualizada = await Tarefa.findByIdAndUpdate(id, dados, {
-      new: true,
+      returnDocument: 'after',
       runValidators: true,
     });
 
